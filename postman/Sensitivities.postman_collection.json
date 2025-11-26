@@ -1,0 +1,238 @@
+{
+	"info": {
+		"_postman_id": "6e8c2d74-5f2a-4d7b-8c3b-9f5a2a1c7b4d",
+		"name": "ApiSensitivities Tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "脱敏文本处理 - 掩码策略",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"content\": \"我的手机号是13812345678，邮箱是example@test.com，身份证号是110101199001011234\",\n  \"dataType\": \"TEXT\",\n  \"language\": \"zh\",\n  \"strategy\": \"maskDesensitizationStrategy\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/desensitize/text",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"text"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "脱敏文本处理 - 部分脱敏策略",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"content\": \"我的手机号是13812345678，邮箱是example@test.com，银行卡号是6222021234567890\",\n  \"dataType\": \"TEXT\",\n  \"language\": \"zh\",\n  \"strategy\": \"partialDesensitizationStrategy\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/desensitize/text",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"text"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "脱敏文本处理 - 泛化脱敏策略",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"content\": \"我的手机号是13812345678，邮箱是example@test.com，身份证号是110101199001011234\",\n  \"dataType\": \"TEXT\",\n  \"language\": \"zh\",\n  \"strategy\": \"generalizationDesensitizationStrategy\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/desensitize/text",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"text"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "脱敏文本处理 - 语义替换脱敏策略",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"content\": \"我的手机号是13812345678，邮箱是example@test.com，身份证号是110101199001011234\",\n  \"dataType\": \"TEXT\",\n  \"language\": \"zh\",\n  \"strategy\": \"semanticDesensitizationStrategy\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/desensitize/text",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"text"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "结构化数据脱敏 - 泛化策略",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"structuredData\": {\n    \"user\": {\n      \"name\": \"张三\",\n      \"phone\": \"13812345678\",\n      \"email\": \"zhangsan@test.com\",\n      \"idCard\": \"110101199001011234\"\n    },\n    \"order\": {\n      \"number\": \"ORD20230001\",\n      \"amount\": 99.99,\n      \"bankCard\": \"6222021234567890\"\n    }\n  },\n  \"dataType\": \"JSON\",\n  \"language\": \"zh\",\n  \"strategy\": \"generalizationDesensitizationStrategy\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/desensitize/structured",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"structured"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "结构化数据脱敏 - 语义替换策略",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"structuredData\": {\n    \"user\": {\n      \"name\": \"张三\",\n      \"phone\": \"13812345678\",\n      \"email\": \"zhangsan@test.com\",\n      \"idCard\": \"110101199001011234\"\n    },\n    \"order\": {\n      \"number\": \"ORD20230001\",\n      \"amount\": 99.99,\n      \"bankCard\": \"6222021234567890\"\n    }\n  },\n  \"dataType\": \"JSON\",\n  \"language\": \"zh\",\n  \"strategy\": \"semanticDesensitizationStrategy\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/desensitize/structured",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"structured"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "添加自定义检测规则",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "patternName",
+							"value": "custom_bank_account",
+							"type": "text"
+						},
+						{
+							"key": "regex",
+							"value": "\\b[0-9]{4,6}[0-9]{8,12}\\b",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/desensitize/custom-pattern",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"custom-pattern"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "健康检查",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/desensitize/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"desensitize",
+						"health"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
